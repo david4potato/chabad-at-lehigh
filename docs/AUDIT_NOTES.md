@@ -1,7 +1,7 @@
 # Audit notes
 
 What has been checked, how to run every check again, and what is known not to be covered. Last updated
-23 October 2026. Read this before auditing; GO_LIVE.md has the setup steps.
+4 December 2026. Read this before auditing; GO_LIVE.md has the setup steps.
 
 ## Done
 
@@ -24,6 +24,8 @@ What has been checked, how to run every check again, and what is known not to be
 | 23 Oct | Screen-reader pass on sign-in, RSVP and the dietary form (accessibility tree and focus after every action, 375 and 1280 px) | Focus now lands on the new RSVP status, the sign-in field with the error, and a sensible place after deleting dietary information; ingredient allergens say "Contains"; menu headings in order |
 | 23 Oct | Fresh clone, following README and CONTRIBUTING word for word | Node 22.12 or newer stated everywhere; quick start runs the checks before the dev server; how to become admin locally; no stale test counts |
 | 23 Oct | Dashboard browser tabs | Event, dish and shift pages name the record (person pages don't, so names stay out of browser history) |
+| 28 Nov | Hosting cost: builds, static files, images, crawlers, logging, scheduled jobs | Vercel builds production only (`vercel.json` ignoreCommand). A crawler guard in the proxy turns AI crawlers away everywhere, and other crawlers from query strings and signed-in areas, before any session read or page build; robots.txt states the same rules. Already fine: no image optimization, static preview image, no per-request logging, one daily job |
+| 4 Dec | Dependencies and security advisories | Minor and patch updates merged, including Next.js 16.4.6, which clears the moderate `'use cache'` advisory (the app used neither feature). `npm audit` on production packages afterwards: 0 vulnerabilities |
 
 ## Run every check
 
