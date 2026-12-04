@@ -33,7 +33,8 @@ people: RSVP and fill in **Dietary & allergies** yourself, with made-up details.
 2. Before you push: `npm run lint`, `npm run typecheck`, `npm test`. Database changes: `npm run test:db`.
    Screens: `npx playwright install chromium` (once), `npm run build`, then `npm run test:e2e`.
 3. Open a draft pull request into `main`. CI runs every check. Mark it ready when it's done; the owner reviews
-   and merges. A merge to `main` updates the live site.
+   and merges. A merge to `main` updates the live site. Pull requests get no Vercel preview: only `main` builds,
+   to keep hosting free (`vercel.json`).
 
 ## Good first tasks
 

@@ -2,10 +2,7 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import type { Database } from "@/lib/database.types";
 import { getSupabaseConfig } from "@/lib/env";
-
-// Routes that need a signed-in person. (Pages also check on the server; this
-// just sends people to the sign-in page sooner.)
-const PROTECTED_PREFIXES = ["/admin", "/my-events", "/profile", "/notifications", "/welcome"];
+import { needsSignIn } from "@/lib/signed-in-paths";
 
 export async function updateSession(request: NextRequest) {
   let response = NextResponse.next({ request });
@@ -31,7 +28,7 @@ export async function updateSession(request: NextRequest) {
   const signedIn = Boolean(data?.claims?.sub);
 
   const { pathname, search } = request.nextUrl;
-  if (!signedIn && PROTECTED_PREFIXES.some((p) => pathname === p || pathname.startsWith(`${p}/`))) {
+  if (!signedIn && needsSignIn(pathname)) {
     const signIn = request.nextUrl.clone();
     signIn.pathname = "/sign-in";
     signIn.search = `?next=${encodeURIComponent(pathname + search)}`;
