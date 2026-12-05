@@ -5,6 +5,18 @@ copy. With the steps below, the new people can run it without the original build
 
 > **There is no license yet.** A copy for another community needs the repository owner's permission first.
 
+## The short version
+
+- **Someone new runs it day to day:** **Dashboard → People & roles** → their email → **Admin** (works before they
+  sign in). Once they've signed in, they remove your roles. The app never lets the last admin go. Details: section 3.
+- **Any other role:** the same form. Organizer runs events, Kitchen staff cooks, and everyone else is a Student or
+  Community guest automatically.
+- **Someone new helps build it:** add them on GitHub (**Settings → Collaborators**). They follow
+  [CONTRIBUTING.md](CONTRIBUTING.md) and need no Vercel or Supabase access.
+- **Hand over everything:** Supabase, then GitHub, then Vercel, then the domain, as in section 2.
+- **Ideas from anyone:** the suggestion form on every event takes dishes, ingredients and **Feedback**. Staff read
+  them in **Dashboard → Suggestions**. No role needed.
+
 ## 1. Accounts and costs
 
 | Account | What it's for |
